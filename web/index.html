@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>QueryPilot · SQL workspace</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <aside>
+      <div class="brand">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="9" fill="#7959fa" />
+          <path d="M5 14 26 6 17 27 14 18 5 14Z" fill="white" />
+          <path d="m14 18 12-12-10 15" fill="#b9aaff" /></svg
+        >QueryPilot
+      </div>
+      <label>Database<select id="source"></select></label>
+      <div class="nav">
+        <button id="schemaTab" class="selected">Schema</button
+        ><button id="historyTab">History</button>
+      </div>
+      <div id="schema"></div>
+      <div id="history" hidden></div>
+      <div class="bottom">
+        <span class="dot"></span> Local connection<br /><small
+          >Read-only queries</small
+        >
+      </div>
+    </aside>
+    <main>
+      <header>
+        <h1>Query workspace</h1>
+        <div class="row">
+          <select id="engine" aria-label="Query generator">
+            <option value="">Offline assistant</option>
+            <option value="ollama">Ollama</option></select
+          ><input
+            hidden
+            id="model"
+            value="qwen2.5:3b"
+            aria-label="Ollama model"
+          />
+        </div>
+      </header>
+      <section class="prompt">
+        <label for="question">Ask your data</label>
+        <div class="row ask">
+          <input
+            id="question"
+            maxlength="600"
+            value="Show monthly revenue"
+            placeholder="Ask a question about your tables"
+          /><button class="primary" id="generate">Generate SQL &nbsp; →</button>
+        </div>
+        <div id="suggestions" class="row"></div>
+      </section>
+      <section class="editor">
+        <div class="bar">
+          <strong><span class="accent">&lt;/&gt;</span> SQL editor</strong>
+          <div class="row">
+            <button id="copy">Copy</button
+            ><button id="explain">Query plan</button
+            ><button class="primary" id="run">▶ &nbsp;Run query</button>
+          </div>
+        </div>
+        <textarea
+          aria-label="SQL editor"
+          id="sql"
+          spellcheck="false"
+          maxlength="12000"
+          rows="5"
+        ></textarea>
+        <div class="bar foot">
+          <span role="status" id="status">Starting…</span
+          ><label
+            >Limit
+            <select id="limit">
+              <option>100</option>
+              <option selected>500</option>
+              <option>1000</option>
+            </select></label
+          >
+        </div>
+      </section>
+      <section id="results" hidden>
+        <div class="bar">
+          <div class="row">
+            <strong id="title">Results</strong><small id="count"></small>
+          </div>
+          <div class="row">
+            <button id="table">Table</button><button id="chart">Chart</button
+            ><button id="csv">↓ CSV</button><button id="json">↓ JSON</button>
+          </div>
+        </div>
+        <div class="row" id="tools">
+          <select aria-label="Chart type" id="kind">
+            <option>Bar</option>
+            <option>Line</option></select
+          ><label
+            >X
+            <select id="x"></select></label
+          ><label
+            >Y
+            <select id="y"></select></label
+          ><small id="note"></small>
+        </div>
+        <div id="plot"></div>
+        <div id="grid"></div>
+      </section>
+      <footer>
+        QueryPilot &nbsp; / &nbsp; SQLite dialect &nbsp; · &nbsp; Review
+        generated queries before running them.
+      </footer>
+    </main>
+    <script src="ui.js"></script>
+  </body>
+</html>

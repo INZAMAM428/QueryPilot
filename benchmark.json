@@ -1,0 +1,126 @@
+{
+  "matched": 20,
+  "total": 20,
+  "cases": [
+    {
+      "question": "Show monthly revenue",
+      "reference": "select substr(order_date,1,7),sum(revenue) from orders group by 1 order by 1",
+      "match": true,
+      "sql": "SELECT substr(o.order_date,1,7) AS month, SUM(o.revenue) AS revenue\nFROM orders AS o\nGROUP BY substr(o.order_date,1,7)\nORDER BY month"
+    },
+    {
+      "question": "How many orders were placed?",
+      "reference": "select count(id) from orders",
+      "match": true,
+      "sql": "SELECT COUNT(*) AS orders\nFROM orders AS o"
+    },
+    {
+      "question": "What is the average order value?",
+      "reference": "select round(avg(revenue),2) from orders",
+      "match": true,
+      "sql": "SELECT ROUND(AVG(o.revenue),2) AS average_order\nFROM orders AS o"
+    },
+    {
+      "question": "Total units sold",
+      "reference": "select sum(quantity) from orders",
+      "match": true,
+      "sql": "SELECT SUM(o.quantity) AS units\nFROM orders AS o"
+    },
+    {
+      "question": "How many distinct buyers are there?",
+      "reference": "select count(distinct customer_id) from orders",
+      "match": true,
+      "sql": "SELECT COUNT(DISTINCT o.customer_id) AS buyers\nFROM orders AS o"
+    },
+    {
+      "question": "Top 5 products by revenue",
+      "reference": "select product,sum(revenue) from products join orders on product_id=products.id group by product order by 2 desc limit 5",
+      "match": true,
+      "sql": "SELECT p.product AS product, SUM(o.revenue) AS revenue\nFROM orders AS o\nJOIN products AS p ON p.id = o.product_id\nGROUP BY p.product\nORDER BY revenue DESC\nLIMIT 5"
+    },
+    {
+      "question": "Orders by region",
+      "reference": "select region,count(orders.id) from customers join orders on customer_id=customers.id group by region order by 2 desc",
+      "match": true,
+      "sql": "SELECT c.region AS region, COUNT(*) AS orders\nFROM orders AS o\nJOIN customers AS c ON c.id = o.customer_id\nGROUP BY c.region\nORDER BY orders DESC"
+    },
+    {
+      "question": "Show units sold by category",
+      "reference": "select category,sum(quantity) from products join orders on product_id=products.id group by category order by 2 desc",
+      "match": true,
+      "sql": "SELECT p.category AS category, SUM(o.quantity) AS units\nFROM orders AS o\nJOIN products AS p ON p.id = o.product_id\nGROUP BY p.category\nORDER BY units DESC"
+    },
+    {
+      "question": "Average revenue by product",
+      "reference": "select product,round(avg(revenue),2) from products join orders on product_id=products.id group by 1 order by 2 desc",
+      "match": true,
+      "sql": "SELECT p.product AS product, ROUND(AVG(o.revenue),2) AS average_order\nFROM orders AS o\nJOIN products AS p ON p.id = o.product_id\nGROUP BY p.product\nORDER BY average_order DESC"
+    },
+    {
+      "question": "Monthly sales in North",
+      "reference": "select substr(order_date,1,7),sum(revenue) from orders join customers on customers.id=customer_id where region='North' group by 1 order by 1",
+      "match": true,
+      "sql": "SELECT substr(o.order_date,1,7) AS month, SUM(o.revenue) AS revenue\nFROM orders AS o\nJOIN customers AS c ON c.id = o.customer_id\nWHERE c.region IN ('North')\nGROUP BY substr(o.order_date,1,7)\nORDER BY month"
+    },
+    {
+      "question": "What is the turnover in South?",
+      "reference": "select sum(revenue) from orders where customer_id in (select id from customers where region='South')",
+      "match": true,
+      "sql": "SELECT SUM(o.revenue) AS revenue\nFROM orders AS o\nJOIN customers AS c ON c.id = o.customer_id\nWHERE c.region IN ('South')"
+    },
+    {
+      "question": "Bottom 2 categories by sales",
+      "reference": "select category,sum(revenue) from products join orders on product_id=products.id group by category order by 2 limit 2",
+      "match": true,
+      "sql": "SELECT p.category AS category, SUM(o.revenue) AS revenue\nFROM orders AS o\nJOIN products AS p ON p.id = o.product_id\nGROUP BY p.category\nORDER BY revenue ASC\nLIMIT 2"
+    },
+    {
+      "question": "How many orders in West?",
+      "reference": "select count(*) from orders join customers on customers.id=customer_id where region='West'",
+      "match": true,
+      "sql": "SELECT COUNT(*) AS orders\nFROM orders AS o\nJOIN customers AS c ON c.id = o.customer_id\nWHERE c.region IN ('West')"
+    },
+    {
+      "question": "Which region had the most purchases?",
+      "reference": "select region,count(*) from orders join customers on customers.id=customer_id group by region order by 2 desc limit 1",
+      "match": true,
+      "sql": "SELECT c.region AS region, COUNT(*) AS orders\nFROM orders AS o\nJOIN customers AS c ON c.id = o.customer_id\nGROUP BY c.region\nORDER BY orders DESC\nLIMIT 1"
+    },
+    {
+      "question": "Monthly number of purchases",
+      "reference": "select substr(order_date,1,7),count(*) from orders group by 1 order by 1",
+      "match": true,
+      "sql": "SELECT substr(o.order_date,1,7) AS month, COUNT(*) AS orders\nFROM orders AS o\nGROUP BY substr(o.order_date,1,7)\nORDER BY month"
+    },
+    {
+      "question": "Revenue for January 2025",
+      "reference": "select sum(revenue) from orders where order_date like '2025-01-%'",
+      "match": true,
+      "sql": "SELECT SUM(o.revenue) AS revenue\nFROM orders AS o\nWHERE substr(o.order_date,1,4) = '2025' AND substr(o.order_date,6,2) = '01'"
+    },
+    {
+      "question": "Total revenue",
+      "reference": "select sum(revenue) from orders",
+      "match": true,
+      "sql": "SELECT SUM(o.revenue) AS revenue\nFROM orders AS o"
+    },
+    {
+      "question": "Unique customers by region",
+      "reference": "select region,count(distinct customer_id) from customers join orders on customer_id=customers.id group by 1 order by 2 desc,1",
+      "match": true,
+      "sql": "SELECT c.region AS region, COUNT(DISTINCT o.customer_id) AS buyers\nFROM orders AS o\nJOIN customers AS c ON c.id = o.customer_id\nGROUP BY c.region\nORDER BY buyers DESC"
+    },
+    {
+      "question": "Top 3 products by quantity",
+      "reference": "select product,sum(quantity) from products join orders on product_id=products.id group by product order by 2 desc limit 3",
+      "match": true,
+      "sql": "SELECT p.product AS product, SUM(o.quantity) AS units\nFROM orders AS o\nJOIN products AS p ON p.id = o.product_id\nGROUP BY p.product\nORDER BY units DESC\nLIMIT 3"
+    },
+    {
+      "question": "Sales by category",
+      "reference": "select category,sum(revenue) from products join orders on product_id=products.id group by category order by 2 desc",
+      "match": true,
+      "sql": "SELECT p.category AS category, SUM(o.revenue) AS revenue\nFROM orders AS o\nJOIN products AS p ON p.id = o.product_id\nGROUP BY p.category\nORDER BY revenue DESC"
+    }
+  ]
+}
