@@ -1,0 +1,8 @@
+.venv/
+.env
+*.db*
+*.sqlite*
+*.csv
+__pycache__/
+*.pyc
+.ruff_cache/
